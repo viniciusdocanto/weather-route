@@ -5,10 +5,12 @@ export let markersLayer = null;
 export function initMap() {
     map = L.map('map').setView([-14.235, -51.925], 4);
 
-    // Provedor OpenStreetMap com fallback para Esri World Street Map (100% gratuitos e sem necessidade de API key)
-    const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
+    // CARTO Voyager: tiles livres para uso em app (OSM bloqueia por politica anti-abuso).
+    // Fallback Esri World Street Map em caso de erro de tile.
+    const osmLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 20,
+        subdomains: 'abcd'
     });
 
     osmLayer.on('tileerror', function (error) {
