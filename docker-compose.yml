@@ -1,0 +1,13 @@
+services:
+  weather-api:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      GRAPHHOPPER_KEY: ${GRAPHHOPPER_KEY}
+      MAPBOX_TOKEN: ${MAPBOX_TOKEN:-}
+      WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+    ports:
+      - "8091:3000"
