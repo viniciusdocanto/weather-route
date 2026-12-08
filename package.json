@@ -1,6 +1,6 @@
 {
   "name": "weather-route-api",
-  "version": "1.9.0",
+  "version": "1.9.3",
   "main": "server.js",
   "scripts": {
     "build": "node build.js",
