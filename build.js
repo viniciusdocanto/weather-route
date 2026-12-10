@@ -99,13 +99,13 @@ async function buildCSS() {
         const sassResult = sass.compile(scssPath);
 
         const postcss = require('postcss');
-        const tailwindcss = require('tailwindcss');
-        const autoprefixer = require('autoprefixer');
+        const tailwindcss = require('@tailwindcss/postcss');
 
+        // Tailwind 4: diretivas entram aqui (o Sass não entende @import "tailwindcss")
+        const twHeader = '@import "tailwindcss";\n@config "../../tailwind.config.js";\n';
         const postcssResult = await postcss([
-            tailwindcss,
-            autoprefixer
-        ]).process(sassResult.css, { from: scssPath, to: path.join(__dirname, 'assets/css/style.min.css') });
+            tailwindcss()
+        ]).process(twHeader + sassResult.css, { from: scssPath, to: path.join(__dirname, 'assets/css/style.min.css') });
 
         const cssDir = path.join(__dirname, 'assets/css');
         if (!fs.existsSync(cssDir)) fs.mkdirSync(cssDir, { recursive: true });
