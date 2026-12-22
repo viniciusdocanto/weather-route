@@ -4,6 +4,14 @@
         font-family: 'Outfit', sans-serif;
     }
 
+    /* O preflight do Tailwind 4 removeu o cursor pointer padrao dos botoes.
+       Restaura para todo elemento clicavel (botao, link e role=button). */
+    button,
+    a,
+    [role="button"] {
+        cursor: pointer;
+    }
+
     /* Inverte o ícone nativo do calendário/relógio no dark mode */
     html.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         filter: invert(1) opacity(0.6);
